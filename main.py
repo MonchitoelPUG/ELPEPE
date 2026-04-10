@@ -14,7 +14,7 @@ async def on_ready():
 
 async def load_cogs():
     for file in os.listdir("./cogs"):
-        if file.endswith(".py"):
+        if file.endswith(".py") and not file.startswith("_"):
             await bot.load_extension(f"cogs.{file[:-3]}")
 
 async def main():
